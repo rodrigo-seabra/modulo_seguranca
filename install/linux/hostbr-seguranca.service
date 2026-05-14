@@ -1,0 +1,23 @@
+[Unit]
+Description=HostBR agente de identidade (HTTP local)
+Documentation=https://github.com/hostbr/hostbr-seguranca
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hostbr-seguranca
+Group=hostbr-seguranca
+WorkingDirectory=/var/lib/hostbr-seguranca
+# Por padrão só loopback. Na VPS, se precisar expor (use firewall): HOSTBR_LISTEN=127.0.0.1:38291 ou 0.0.0.0:38291
+Environment=HOSTBR_LISTEN=127.0.0.1:38291
+ExecStart=/opt/hostbr-seguranca/hostbr-seguranca
+Restart=on-failure
+RestartSec=3
+
+# Hardening leve (Ubuntu/systemd recente)
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
